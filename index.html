@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMEGA · Living island</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 30L7 36H18V31C4 27 5 6 21 6S38 27 24 31V36H35L37 30M21 25Q10 19 23 11Q29 19 21 25Z"/></svg>OMEGA</h1>
+<nav><button id="island">Island</button><button id="map">Overhead</button><button id="close">Plot</button></nav>
+<div class="row"><button id="csv">Export CSV</button><button id="help">Guide</button></div></header>
+<main><article>
+<canvas id="stage" aria-label="Tap a plot to inspect it. Drag to turn. Scroll to zoom."></canvas>
+<section class="top"><div><small id="over"></small><h2 id="generation"></h2></div>
+<div class="row"><button id="families">Families</button><button id="messages">Signals</button></div></section>
+<section class="bottom"><div id="legend"><b>Call</b><b>Food</b><b>Gap closed</b></div><span>Pick a plot &nbsp; / &nbsp; Drag to turn</span></section>
+</article>
+<aside><div>
+<small>01 &nbsp; Residents</small>
+<div class="row stats"><div>Alive<b id="alive"></b></div><div>Families<b id="lines"></b></div><div>Homes<b id="homes"></b></div></div>
+<div class="row numbers"><span id="body"></span><span id="coat"></span></div>
+<div class="row"><button id="previous" aria-label="Previous plot">‹</button><button id="detail">Inspect plot</button><button id="next" aria-label="Next plot">›</button></div>
+<small id="date">02 &nbsp; Settlement</small>
+<div class="row stats"><div>Connected<b id="town"></b></div><div>Active<b id="active"></b></div><div>Streak<b id="streak"></b></div></div>
+<div class="row numbers"><span id="deliveries"></span><span id="helped"></span></div>
+<div class="row"><button id="first">First streak</button><button id="best">Longest</button><button id="log">Report</button></div>
+<small>03 &nbsp; Experiment</small>
+<div class="row seed"><label>World <input id="seed" type="number" value="17" step="1" min="1" max="99999"></label><button id="apply" class="hot">New run</button></div>
+<div class="choices">
+<label><input type="checkbox" id="radio" checked>Calls</label>
+<label><input type="checkbox" id="tools" checked>Building</label>
+<label><input type="checkbox" id="change" checked>Variation</label>
+<label><input type="checkbox" id="drought" checked>Drought</label>
+</div>
+<div class="row"><button id="baseline">Original</button><button id="compare">Compare runs</button></div></div></aside>
+<footer>
+<div class="row bar"><button id="begin">Start</button><button id="winter">Winter</button><button id="dry">Drought</button><button id="low">Low point</button><button id="end">To end</button><button id="extend">+10,000</button></div>
+<div class="row bar"><button id="play" class="hot">Play</button><button id="step">Step</button><button id="rate">1×</button><label id="track"><canvas id="history" aria-label="Population and occupied district history"></canvas><input id="time" type="range" min="0" max="144" value="0" aria-label="Saved generation"></label><output id="stamp"></output></div>
+</footer></main>
+<dialog id="modal"><form method="dialog"><button id="dismiss">Close</button></form>
+<small>OMEGA &nbsp; / &nbsp; Field notes</small><h2 id="subject"></h2>
+<div id="report"></div>
+<div id="notes">
+<p>Each of the 64 plots can support one creature. Body size and coat change what it harvests and spends. Three inputs feed one hidden neuron with three outputs. A signal can request food. The creature can also spend food on its home or send it to a caller. The network gets no reward for passing the settlement test.</p>
+<p>The dwellings and food remain when the family changes. A delivery closes a gap if the receiver could not cover its costs before the gift and can afterwards. Other deliveries can still go into storage. Each plot shows the new resident and the previous generation’s actions. Pick a plot and open its details. Use Families to color the residents by ancestry. Turn it off to see coat thickness from gold to blue.</p>
+<p>Every 48 generations, measure the largest connected group of occupied homes above 35% strength. Ties use the first group in row order. An active site in that group had building work and a gap closed during the last 48 turns. At least 12 homes and 3 active sites earn a pass. Three consecutive passes count as a streak. Groups can change. This measures a pattern of construction and aid. It cannot establish a complex society.</p>
+<p>The experiment switches take effect with New run. Every run simulates 100,000 generations on this device. Drought reduces the variable part of rainfall by 28% for generations 50,000 to 50,023. Low point finds the smallest population during that window. Compare runs uses the first 100,000 steps. No data leaves this computer.</p>
+<p>Play moves through saved frames. The first 144 turns and the drought window are saved in detail. Elsewhere the timeline steps by census. The white curve shows population and the gold curve shows the most recently measured district. Continue beyond the last generation with +10,000.</p>
+</div></dialog>
+<script src="assets/three.min.js"></script><script src="world.js"></script><script src="island.js"></script><script src="studio.js"></script>
+</body></html>
