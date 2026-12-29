@@ -1,0 +1,6 @@
+const E=require('./world.js')
+const n=Number(process.argv[2])
+const f=E.world().archive(n).at(-1)
+console.log('Alive',f.n,'Families',f.lines)
+console.log('Deliveries',f.ships,'Gaps closed',f.saved)
+console.log('District',f.town,'Active',f.support,'Streak',f.streak)
